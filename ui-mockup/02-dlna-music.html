@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DLNA 音乐播放页</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .bg-art {
+    position: absolute; inset: -80px;
+    background:
+      radial-gradient(600px 500px at 22% 40%, #2B4FA8 0%, transparent 65%),
+      radial-gradient(700px 600px at 80% 70%, #6B3FBF 0%, transparent 65%),
+      radial-gradient(500px 420px at 65% 15%, #0E7FA8 0%, transparent 60%),
+      linear-gradient(140deg, #0A1430, #120C28);
+    filter: blur(60px) saturate(130%); opacity: .8;
+  }
+  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,6,12,.55), rgba(4,6,12,.35) 45%, rgba(4,6,12,.78)); }
+  .stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 64px; padding: 0 96px; z-index: 4; }
+  .cover {
+    width: 360px; height: 360px; border-radius: 32px; flex: none; position: relative;
+    background:
+      radial-gradient(140px 120px at 30% 25%, rgba(255,255,255,.55), transparent 60%),
+      linear-gradient(145deg, #FF9A3C 0%, #FF3D77 45%, #7C4DFF 100%);
+    box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 120px rgba(255,80,140,.30), inset 0 1px 0 rgba(255,255,255,.4);
+    border: 1px solid rgba(255,255,255,.22);
+  }
+  .cover::after {
+    content: ""; position: absolute; inset: 0; border-radius: 32px;
+    background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 40%);
+    mix-blend-mode: overlay;
+  }
+  .meta { max-width: 620px; }
+  .now { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; letter-spacing: .18em; color: #5AC8FA; margin-bottom: 20px; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+  .eq i { width: 4px; background: linear-gradient(180deg,#5AC8FA,#7C5CFF); border-radius: 2px; animation: b 1s ease-in-out infinite; }
+  .eq i:nth-child(1){height:8px}.eq i:nth-child(2){height:16px;animation-delay:.2s}.eq i:nth-child(3){height:11px;animation-delay:.4s}.eq i:nth-child(4){height:18px;animation-delay:.1s}
+  @keyframes b { 50% { transform: scaleY(.45); } }
+  h1 { font-size: 56px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  .artist { margin-top: 14px; font-size: 26px; color: rgba(255,255,255,.68); font-weight: 500; }
+  .artist span { color: rgba(255,255,255,.45); }
+  .progress { margin-top: 40px; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.16); position: relative; overflow: visible; }
+  .bar .played { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 99px;
+    background: linear-gradient(90deg, #5AC8FA, #7C5CFF); box-shadow: 0 0 16px rgba(90,200,250,.7); }
+  .bar .knob { position: absolute; left: 38%; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+    transform: translate(-50%,-50%); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.5), 0 0 18px rgba(90,200,250,.8); }
+  .times { display: flex; justify-content: space-between; margin-top: 12px; font-size: 17px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+  .ctrls { display: flex; align-items: center; gap: 22px; margin-top: 36px; }
+  .btn { width: 74px; height: 74px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .btn.sm { width: 56px; height: 56px; }
+  .btn.play { width: 92px; height: 92px; background: linear-gradient(135deg, #5AC8FA, #7C5CFF); border: 1px solid rgba(255,255,255,.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 18px 44px rgba(60,120,255,.5), 0 0 60px rgba(90,200,250,.35); }
+  .src { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 9px 20px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; color: rgba(255,255,255,.72);
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg-art"></div>
+  <div class="veil"></div>
+
+  <div class="stage">
+    <div class="cover"></div>
+    <div class="meta">
+      <div class="now"><span class="eq"><i></i><i></i><i></i><i></i></span>NOW PLAYING</div>
+      <h1 class="title">半点心</h1>
+      <div class="artist">卢冠廷 <span>·</span> 《大话西游》电影原声</div>
+      <div class="src">🎵 来自 iPhone · 音乐</div>
+      <div class="progress">
+        <div class="bar"><div class="played"></div><div class="knob"></div></div>
+        <div class="times"><span>01:34</span><span>−02:38</span></div>
+      </div>
+      <div class="ctrls">
+        <div class="btn sm glass"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M6 6h2v12H6zm3.5 6L18 6v12z" transform="scale(-1,1) translate(-24,0)"/></svg></div>
+        <div class="btn glass"><svg width="30" height="30" viewBox="0 0 24 24" fill="rgba(255,255,255,.9)"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="btn play"><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></div>
+        <div class="btn glass"><svg width="30" height="30" viewBox="0 0 24 24" fill="rgba(255,255,255,.9)"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></div>
+        <div class="btn sm glass focus"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint"><span class="k">OK</span>播放 / 暂停　<span class="k">←</span><span class="k">→</span>快退 / 快进　<span class="k">返回</span>退出</div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AirPlay 设置页</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .wrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-bottom:96px; z-index:4; }
+  .panel { width:880px; padding:12px 14px; border-radius:36px; }
+  .head { display:flex; align-items:center; gap:22px; padding:18px 30px 20px; }
+  .logo { width:76px; height:76px; border-radius:20px; flex:none; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg,#0A84FF,#5E5CE6); box-shadow:0 14px 36px rgba(60,100,255,.5), inset 0 1px 0 rgba(255,255,255,.4); }
+  .head h2 { font-size:30px; font-weight:800; letter-spacing:-.01em; }
+  .head p { margin-top:6px; font-size:16px; color:rgba(255,255,255,.55); }
+  .ver { margin-left:auto; padding:8px 18px; border-radius:999px; font-size:14px; font-weight:700;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); color:rgba(255,255,255,.7); }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:14px 26px; border-radius:22px; }
+  .row + .row { margin-top:4px; }
+  .row .label { font-size:20px; font-weight:700; }
+  .row .desc { font-size:14px; color:rgba(255,255,255,.5); margin-top:5px; }
+  .val { font-size:18px; color:rgba(255,255,255,.6); display:flex; align-items:center; gap:12px; }
+  .sw { width:74px; height:42px; border-radius:999px; position:relative; background:linear-gradient(135deg,#5AC8FA,#7C5CFF);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.3), 0 8px 20px rgba(70,120,255,.45); }
+  .sw::after { content:""; position:absolute; top:4px; right:4px; width:34px; height:34px; border-radius:50%; background:#fff; box-shadow:0 3px 8px rgba(0,0,0,.35); }
+  .sw.off { background:rgba(120,120,128,.5); box-shadow: inset 0 2px 6px rgba(0,0,0,.3); }
+  .sw.off::after { right:auto; left:4px; }
+  .status-live { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:700; color:#30D158; }
+  .divider { height:1px; background:rgba(255,255,255,.1); margin:8px 26px; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <div class="wrap">
+    <div class="panel glass">
+      <div class="head">
+        <div class="logo">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6.5 17.5a7.5 7.5 0 0 1 11 0"/><path d="M4 14.2a11 11 0 0 1 16 0"/><path d="M9.2 20.6a3.6 3.6 0 0 1 5.6 0"/>
+            <circle cx="12" cy="21.4" r="1" fill="#fff" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h2>AirPlay 接收器</h2>
+          <p>AirPlay 2 · 屏幕镜像 · 音频 · 视频</p>
+        </div>
+        <span class="ver">v0.0.37</span>
+      </div>
+      <div class="divider"></div>
+      <div class="row focus" style="background:rgba(255,255,255,.10);">
+        <div>
+          <div class="label">AirPlay 接收</div>
+          <div class="desc">允许 iPhone / iPad / Mac 投屏到本机</div>
+        </div>
+        <div class="sw"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">服务状态</div></div>
+        <div class="status-live"><span class="dot"></span>运行中 · 等待连接</div>
+      </div>
+      <div class="row">
+        <div><div class="label">设备名称</div><div class="desc">AirPlay 列表中显示的名字</div></div>
+        <div class="val">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div><div class="label">开机自动启动</div><div class="desc">开机后自动开启 AirPlay 接收</div></div>
+        <div class="sw"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">连接的设备</div></div>
+        <div class="val">暂无设备连接 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="row">
+        <div><div class="label">使用帮助</div></div>
+        <div class="val"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint"><span class="k">↑</span><span class="k">↓</span>选择　<span class="k">OK</span>切换 / 进入　<span class="k">返回</span>退出</div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

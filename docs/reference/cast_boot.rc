@@ -1,0 +1,5 @@
+service cast_boot /vendor/bin/cast_boot.sh
+    class late_start
+    user root
+    group root system
+    oneshot

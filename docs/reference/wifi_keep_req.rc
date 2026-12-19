@@ -1,0 +1,4 @@
+service wifi_keep_req /vendor/bin/wifi_keep_req.sh
+    class late_start
+    user root
+    group root system

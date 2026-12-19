@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- Grant signature-level Wi-Fi management permission to TvBoxSettings (uid 10011) -->
+    <assign-permission name="android.permission.NETWORK_SETTINGS" uid="10011" />
+</permissions>

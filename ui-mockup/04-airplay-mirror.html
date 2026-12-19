@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AirPlay 镜像中</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .bg-mirror {
+    position:absolute; inset:-60px;
+    background:
+      radial-gradient(700px 500px at 25% 30%, #1D4ED8 0%, transparent 60%),
+      radial-gradient(800px 600px at 85% 75%, #6D28D9 0%, transparent 60%),
+      linear-gradient(150deg, #0A1024, #0B0A1E);
+    filter: blur(70px) saturate(140%); opacity:.75;
+  }
+  .veil { position:absolute; inset:0; background:linear-gradient(180deg, rgba(4,6,12,.5), rgba(4,6,12,.35) 50%, rgba(4,6,12,.8)); }
+  .stage { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; z-index:4; }
+
+  .preview {
+    width: 760px; height: 380px; border-radius: 30px; overflow:hidden; position:relative;
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow: 0 45px 100px rgba(0,0,0,.65), 0 0 100px rgba(80,120,255,.3), inset 0 1px 0 rgba(255,255,255,.3);
+    background:
+      radial-gradient(400px 300px at 30% 35%, #FF7A59 0%, transparent 60%),
+      radial-gradient(420px 320px at 75% 70%, #4C6FFF 0%, transparent 62%),
+      linear-gradient(140deg, #101A3C, #1B1040);
+  }
+  .preview::after {
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55));
+  }
+  .live {
+    position:absolute; top:18px; left:20px; z-index:2; display:flex; align-items:center; gap:8px;
+    padding:7px 16px; border-radius:999px; font-size:14px; font-weight:800; letter-spacing:.1em;
+    background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(10px);
+  }
+  .live i { width:8px; height:8px; border-radius:50%; background:#FF375F; box-shadow:0 0 10px #FF375F; }
+  .phone-ui { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:60px; z-index:1; }
+  .app-icon { width:86px; height:86px; border-radius:22px; box-shadow:0 14px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+
+  .info { display:flex; gap:18px; }
+  .stat { padding:18px 30px; border-radius:22px; display:flex; flex-direction:column; gap:6px; align-items:center; min-width:170px; }
+  .stat b { font-size:24px; font-weight:800; letter-spacing:-.01em; }
+  .stat span { font-size:14px; color:rgba(255,255,255,.55); }
+  .connected { display:flex; align-items:center; gap:14px; font-size:22px; font-weight:700; }
+  .connected .av { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#5AC8FA,#7C5CFF);
+    display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; box-shadow:0 8px 22px rgba(70,120,255,.5); }
+  .connected small { display:block; font-size:14px; font-weight:500; color:rgba(255,255,255,.5); margin-top:2px; }
+  .stop { padding:16px 38px; border-radius:999px; font-size:18px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg,#FF453A,#FF2D78); border:1px solid rgba(255,255,255,.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 16px 40px rgba(255,50,80,.4); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg-mirror"></div>
+  <div class="veil"></div>
+
+  <div class="stage">
+    <div class="preview">
+      <div class="live"><i></i>LIVE</div>
+      <div class="phone-ui">
+        <div class="app-icon" style="background:linear-gradient(135deg,#FF9A3C,#FF3D77)"></div>
+        <div class="app-icon" style="background:linear-gradient(135deg,#30D158,#0AB4B8)"></div>
+        <div class="app-icon" style="background:linear-gradient(135deg,#5AC8FA,#7C5CFF)"></div>
+        <div class="app-icon" style="background:linear-gradient(135deg,#FFD60A,#FF9F0A)"></div>
+      </div>
+    </div>
+
+    <div class="connected">
+      <span class="av">李</span>
+      <div>李的 iPhone 正在镜像到「Play」<small>AirPlay 2 · 1080p · 30fps · 延迟 86ms</small></div>
+    </div>
+
+    <div class="info">
+      <div class="stat glass"><b>86 ms</b><span>实时延迟</span></div>
+      <div class="stat glass"><b>1080p</b><span>画面分辨率</span></div>
+      <div class="stat glass"><b>01:24</b><span>已连接时长</span></div>
+      <div class="stop focus" style="display:flex; align-items:center; padding:0 38px; border-radius:999px;">停止镜像</div>
+    </div>
+  </div>
+
+  <div class="hint"><span class="k">返回</span>停止镜像并退出</div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>默认页 · 音乐播放（空状态）</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .bg-art {
+    position: absolute; inset: -80px;
+    background:
+      radial-gradient(600px 500px at 22% 40%, #2B4FA8 0%, transparent 65%),
+      radial-gradient(700px 600px at 80% 70%, #4B3FBF 0%, transparent 65%),
+      radial-gradient(500px 420px at 65% 15%, #0E7FA8 0%, transparent 60%),
+      linear-gradient(140deg, #0A1430, #120C28);
+    filter: blur(60px) saturate(115%); opacity: .65;
+  }
+  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,6,12,.62), rgba(4,6,12,.42) 45%, rgba(4,6,12,.82)); }
+  .stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 64px; padding: 0 96px; z-index: 4; }
+  .cover {
+    width: 360px; height: 360px; border-radius: 32px; flex: none; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.28);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(30px);
+  }
+  .cover::after {
+    content: ""; position: absolute; inset: 0; border-radius: 32px;
+    background: linear-gradient(160deg, rgba(255,255,255,.14), transparent 45%);
+    mix-blend-mode: overlay;
+  }
+  .cover .pulse {
+    position: absolute; width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,200,250,.35), transparent 70%);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity:.7 } 50% { transform: scale(1.35); opacity:.25 } }
+  .meta { max-width: 620px; }
+  .now { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; letter-spacing: .1em; color: #30D158; margin-bottom: 20px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #30D158; box-shadow: 0 0 12px rgba(48,209,88,.9); animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .45 } }
+  h1 { font-size: 56px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  h1 .hl { background: linear-gradient(100deg, #5AC8FA, #7C5CFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .artist { margin-top: 14px; font-size: 24px; color: rgba(255,255,255,.62); font-weight: 500; line-height: 1.5; }
+  .artist b { color: rgba(255,255,255,.9); font-weight: 700; }
+  .src { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 9px 20px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; color: rgba(255,255,255,.66);
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+  .progress { margin-top: 40px; opacity: .45; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.16); position: relative; }
+  .times { display: flex; justify-content: space-between; margin-top: 12px; font-size: 17px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+  .ctrls { display: flex; align-items: center; gap: 22px; margin-top: 36px; opacity: .38; }
+  .btn { width: 74px; height: 74px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .btn.sm { width: 56px; height: 56px; }
+  .btn.play { width: 92px; height: 92px; background: linear-gradient(135deg, #5AC8FA, #7C5CFF); border: 1px solid rgba(255,255,255,.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 18px 44px rgba(60,120,255,.5); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg-art"></div>
+  <div class="veil"></div>
+
+  <div class="stage">
+    <div class="cover">
+      <div class="pulse"></div>
+      <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="now"><span class="dot"></span>接收运行中 · 设备「Play」</div>
+      <h1>等待<span class="hl">投屏</span></h1>
+      <div class="artist">打开手机上的音乐、视频或相册，选择「<b>Play</b>」即可上屏<br>iPhone 也可从控制中心镜像或投送音频</div>
+      <div class="src">🎧 支持音乐 · 视频 · 图片 · 屏幕镜像</div>
+      <div class="progress">
+        <div class="bar"></div>
+        <div class="times"><span>00:00</span><span>00:00</span></div>
+      </div>
+      <div class="ctrls">
+        <div class="btn sm glass"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M6 6h2v12H6zm3.5 6L18 6v12z" transform="scale(-1,1) translate(-24,0)"/></svg></div>
+        <div class="btn glass"><svg width="30" height="30" viewBox="0 0 24 24" fill="rgba(255,255,255,.9)"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="btn play"><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></div>
+        <div class="btn glass"><svg width="30" height="30" viewBox="0 0 24 24" fill="rgba(255,255,255,.9)"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></div>
+        <div class="btn sm glass"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">手机投屏后自动开始播放　<span class="k">返回</span>退出</div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>
