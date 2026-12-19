@@ -1,13 +1,13 @@
 # TvBoxSettings — tvOS 风格 Android 系统设置模板
 
-纯 Java + Canvas 自绘的 Android 系统设置 App，无需 Gradle，适用于 Android 9 电视盒子的深度定制。
+纯 Java + Canvas 自绘的 Android 系统设置 App（内置 DLNA MediaRenderer / ExoPlayer），无需 Gradle，适用于 Android 9 电视盒子的深度定制。
 完整实战经验见上级目录 `../docs/android-tv-deep-oem-playbook.md`，工作区根目录 `AGENTS.md` 有要点摘要。
 
 ## 构建
 
 ```bash
 ./build.sh
-# 输出 build/settings.apk，正常约 90–95KB
+# 输出 build/settings.apk，正常约 2.5MB（含 libs/ 里的 Media3 ExoPlayer 1.3.1）
 ```
 
 依赖：`~/Library/Android/sdk/build-tools/37.0.0` 与 `~/Library/Android/sdk/platforms/android-36/android.jar`。
