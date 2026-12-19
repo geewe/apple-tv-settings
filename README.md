@@ -10,15 +10,27 @@
 
 ## 界面截图
 
+### 系统设置页（实机）
+
 | 设置主页（网络） | 推送与投屏（AirPlay / DLNA 联动） |
 |---|---|
 | ![设置主页](docs/screenshots/settings-network.png) | ![推送与投屏](docs/screenshots/settings-cast.png) |
 
-设计稿（`ui-mockup/preview/`）：
+### DLNA 推送接收界面（实机 1280×720）
 
-| 01 等待投屏 | 02 音乐 | 03 视频 | 05 设置 |
-|---|---|---|---|
-| ![01](ui-mockup/preview/01.png) | ![02](ui-mockup/preview/02.png) | ![03](ui-mockup/preview/03.png) | ![05](ui-mockup/preview/05.png) |
+| 01 等待投屏（默认页） | 02 音乐播放页 | 03 视频播放页（玻璃控制坞） |
+|---|---|---|
+| ![01 等待投屏](docs/screenshots/dlna-01-idle.png) | ![02 音乐](docs/screenshots/dlna-02-music.png) | ![03 视频](docs/screenshots/dlna-03-video.png) |
+
+### 5 屏设计稿（`ui-mockup/preview/`：01 空状态 / 02 音乐 / 03 视频 / 04 镜像 / 05 设置）
+
+| 01 等待投屏 | 02 音乐 | 03 视频 |
+|---|---|---|
+| ![01](ui-mockup/preview/01.png) | ![02](ui-mockup/preview/02.png) | ![03](ui-mockup/preview/03.png) |
+
+| 04 AirPlay 镜像 | 05 AirPlay 设置 |
+|---|---|
+| ![04](ui-mockup/preview/04.png) | ![05](ui-mockup/preview/05.png) |
 
 ## 功能特性
 
